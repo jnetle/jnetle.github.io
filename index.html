@@ -9,11 +9,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<title>Jeanette Le — Senior Frontend Engineer | React, TypeScript, Next.js</title>
-<meta name="description" content="Senior Frontend Engineer with 20+ years of experience in React, TypeScript, JavaScript, Next.js, GraphQL, AWS and accessibility (WCAG). Open to full-time roles.">
+<title>Jeanette Le — Senior / Lead Frontend Engineer | React, TypeScript, Next.js</title>
+<meta name="description" content="Senior / Lead Frontend Engineer with design instincts. Experienced in React, TypeScript, JavaScript, Next.js, GraphQL, AWS and accessibility (WCAG). Open to full-time roles.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jeanette Le — Senior Frontend Engineer">
-<meta property="og:description" content="20+ years building real-time, data-heavy web apps. React · TypeScript · Next.js · GraphQL · AWS · WCAG">
+<meta property="og:title" content="Jeanette Le — Senior / Lead Frontend Engineer">
+<meta property="og:description" content="Engineer with design instincts. Crafting polished web apps. React · TypeScript · Next.js · GraphQL · AWS · WCAG">
 <meta property="og:url" content="https://jnetle.github.io/">
 <meta name="theme-color" content="#f4f3ef">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,6 +29,11 @@ a:hover{color:#3f7a48}
 .cta{background:#1d1d1b;color:#f4f3ef;text-decoration:none;font-weight:500;padding:12px 22px}
 .cta:hover{background:#3f7a48;color:#f4f3ef}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px)}
+.hero-grid h1{font-size:clamp(44px,7vw,124px)!important}
+.portrait{margin:0;justify-self:end;width:100%;max-width:min(520px,68vh)}
+.portrait canvas{display:block;margin-left:auto;width:100%;aspect-ratio:90/89;image-rendering:pixelated}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait{justify-self:start;max-width:min(320px,72vw);order:-1}.portrait canvas{margin-left:0}}
 </style>
 </head>
 <body>
@@ -48,11 +53,18 @@ a:hover{color:#3f7a48}
 
   <main id="top">
     <section style="min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,5vw,72px) 8vh;box-sizing:border-box;">
-      <div id="hero" style="will-change:transform,opacity;">
-        <p style="margin:0 0 24px;font-size:14px;display:flex;align-items:center;gap:10px;"><span style="width:8px;height:8px;border-radius:50%;background:#3f7a48;"></span>Open to full-time roles</p>
+      <div id="hero" class="hero-grid" style="will-change:transform,opacity;">
+        <div>
+        <p style="margin:0 0 24px;font-size:14px;display:flex;align-items:center;gap:10px;"><span style="width:8px;height:8px;border-radius:50%;background:#3f7a48;flex:none;"></span>Open to full-time roles · Meanwhile, shipping sites for small businesses</p>
         <h1 id="type" style="margin:0;font-weight:700;font-size:clamp(44px,9vw,148px);line-height:.95;max-width:11ch;">Senior Frontend Engineer</h1>
-        <p style="margin:32px 0 0;font-size:clamp(18px,2vw,26px);line-height:1.4;max-width:30ch;text-wrap:pretty;">20+ years building real-time, data-heavy web apps.</p>
+        <p style="margin:32px 0 0;font-size:clamp(18px,2vw,26px);line-height:1.4;max-width:30ch;text-wrap:pretty;">Engineer with design instincts. Crafting polished web apps.</p>
         <p style="margin:28px 0 0;font-size:clamp(13px,1.2vw,16px);line-height:1.7;max-width:60ch;color:#3f7a48;">React · TypeScript · JavaScript · Next.js · WCAG</p>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:36px;font-size:16px;">
+            <a class="cta" href="https://linkedin.com/in/jeanettele/" target="_blank" rel="noopener">Get in touch ↗</a>
+            <a href="uploads/Jeanette-Le-Frontend-Resume-Nov-2026.pdf">Download resume (PDF)</a>
+          </div>
+        </div>
+        <figure class="portrait"><canvas id="portrait" role="img" aria-label="Pixel-art portrait of Jeanette Le, partly drawn"></canvas></figure>
       </div>
     </section>
 
@@ -136,9 +148,9 @@ a:hover{color:#3f7a48}
     </section>
 
     <section id="independent-projects" style="padding:clamp(60px,10vh,120px) clamp(20px,5vw,72px);">
-      <div data-reveal style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:0 0 40px;">
+      <div data-reveal style="margin:0 0 40px;">
         <h2 style="margin:0;font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.12em;">Independent projects</h2>
-        <span style="font-size:15px;color:#5e5d58;">Websites for small businesses</span>
+        <p style="margin:16px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.5;max-width:46ch;text-wrap:pretty;">While I look for my next full-time role, I'm designing and building websites for local businesses, from first sketch to launch.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 32px;">
         <article data-reveal style="display:flex;flex-direction:column;gap:14px;">
@@ -226,6 +238,78 @@ a:hover{color:#3f7a48}
 
 <script>
 (function () {
+  var cv = document.getElementById("portrait");
+  if (!cv || !cv.getContext) return;
+  var DATA = "000000000fe000000000000|000000007ff800000000000|00000000fffa14000000000|00000003ffedbc000000000|00000007fffff7000000000|0000000fffffda800000000|0000001ffffffd400000000|0000003fffffff200000000|0000007fffffff800000000|000000fffffdffc00000000|000000ffffffffe00000000|000001ffffd57ff00000000|000003fffedbdff00000000|000003fffb556bf80000000|000007ffeaaabefc0000000|00000fffd49125fc0000000|00000fffaa4a9bfe0000000|00000fff512056de0000000|00001fff4a4aab7e0000000|00001ffea10015ff0000000|00003ffe48554abf0000000|00003ffd2500257f0000000|00007ffc802492df8000000|00007ffa5200096f2000000|00007ffa0089455f9000000|0000fff5480012bf9000000|0000fff002224957cc00000|0000ffed500004bf9400000|0000fff0008892afd400000|0001ffed08000977cc00000|0001ffffc0025fdfb400000|0001ffebf921f57fde00000|0001ffc4a80554bfda00000|0003ffa228129117de00000|0003ffd582044a6fdb00000|0003ff96e849555fee00000|0003ffffb2057fafef00000|0003fffbe829bfffdf00000|0007fff3d5053ddffd80000|0003ffafd055ddefff40000|0007ff52551254bfdf40000|0003fe0aa248a29ffd80000|0003fea5092a144fff00000|0003fe105491053fdfa0000|0003fc84822a508ffe80000|0003fc222914845fff80000|0003fc888892112fff40000|0003fc02252a409fff80000|0003fa2890450a3ffec0000|0003fc005415405fffa0000|0003fc854109213fffa0000|0003fc102452947fffa0000|0003fd25152a415fffc0000|0001fc4094aa90bfffa0000|0003fd15224a4affffc0000|0001fc421125257fffc0000|0001fd14a49552ffffc0000|0001fe434aa955ffff50000|0001fe15b556f5ffffc0000|0001ff40dedfd2ffffa0000|0000ff15256b55ffffa0000|0000ffa0b51557ffffa0000|0000ffca0aaaabffffc0000|00007fd0a4a495ffff80000|00007fea291257ffff80000|00007ff484c94fffff80000|00007ffa2224afffff80000|00007ffe94925fffff80000|00007fff0124bfffffa0000|0000ffffaa425fffff80000|00007fff8111ffffff80000|0000fffff4ad5fffff80000|00007fffaa92f7ffffd0000|0000ffffd4493fffffa4800|0005ffffea92dfffffd0280|0023ffffd44abfffffe8140|0006fffff324ffffffd0200|0007fffff8937ffffff4500|0057ffffea49ffffffe8200|002ffffffaa5fffffff4400|00a7fffffa557ffffff9200|005ffffffd0bfffffff4400|00bffffffaa57ffffff8a14|017ffffffd52fffffff2440|00d7fffffe8bfffffff8888|22bffffffa54bfffffe9510|02dfffffff45fffffff8808|916bfffffc95bffffff5a44|42bffffffea57ffffff0820";
+function plan(data) {
+  var rows = data.split("|"), H = rows.length, W = 0, on = [];
+  for (var y = 0; y < H; y++) {
+    var bits = rows[y].split("").map(function (h) { return ("000" + parseInt(h, 16).toString(2)).slice(-4); }).join("");
+    W = Math.max(W, bits.length);
+    for (var x = 0; x < bits.length; x++) if (bits[x] === "1") on.push([x, y]);
+  }
+  W = 90;
+  function rnd(x, y) { var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+  var ink = [], ghost = [];
+  on.forEach(function (p) {
+    var u = p[0] / W, v = p[1] / H;
+    var d = u * 1.0 + v * 0.3;                   // 0 at top-left, ~1.3 at bottom-right
+    var drop = Math.min(1, Math.max(0, (d - 0.76) / 0.5));
+    var low = Math.min(1, Math.max(0, (v - 0.8) / 0.2));   // scatter the bottom edge too
+    drop = Math.max(drop * drop * (3 - 2 * drop), low * low * (3 - 2 * low));
+    var r = rnd(p[0], p[1]);
+    if (r >= drop * 0.94) ink.push({ x: p[0], y: p[1], t: d + r * 0.18 });
+    else ghost.push({ x: p[0], y: p[1] });
+  });
+  var isOn = {}; on.forEach(function (p) { isOn[p[0] + "," + p[1]] = 1; });
+  for (var gy = 0; gy < H; gy += 2) for (var gx = 0; gx < W; gx += 2) {
+    if (isOn[gx + "," + gy]) continue;
+    var gd = gx / W + (gy / H) * 0.3, a = Math.max(Math.min(1, Math.max(0, (gd - 0.85) / 0.35)), Math.min(1, Math.max(0, (gy / H - 0.86) / 0.14)));
+    if (rnd(gx + 7, gy + 3) < a * 0.9) ghost.push({ x: gx, y: gy });
+  }
+  ink.sort(function (a, b) { return a.t - b.t; });
+  return { W: W, H: H, ink: ink, ghost: ghost };
+}
+
+  var P = plan(DATA), ctx = cv.getContext("2d");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var progress = still ? 1 : 0, TRAIL = 70;
+  function size() {
+    // whole device pixels per cell keep the dither pattern even (no banding)
+    var dpr = window.devicePixelRatio || 1, s = Math.max(1, Math.floor(cv.parentNode.clientWidth * dpr / P.W));
+    cv.width = s * P.W; cv.height = s * P.H; cv.style.width = (s * P.W / dpr) + "px";
+  }
+  function draw() {
+    var s = cv.width / P.W, n = Math.round(progress * P.ink.length);
+    function px(v) { return Math.round(v * s); }
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.globalAlpha = Math.min(1, progress * 2.5);
+    ctx.fillStyle = "#c4c0b5";
+    var g = Math.max(1, Math.round(s * 0.3)), o = Math.round((s - g) / 2);
+    P.ghost.forEach(function (d) { ctx.fillRect(px(d.x) + o, px(d.y) + o, g, g); });
+    ctx.globalAlpha = 1;
+    for (var i = 0; i < n; i++) {
+      var d = P.ink[i];
+      ctx.fillStyle = progress < 1 && i > n - TRAIL ? "#3f7a48" : "#1d1d1b";
+      ctx.fillRect(px(d.x), px(d.y), px(d.x + 1) - px(d.x), px(d.y + 1) - px(d.y));
+    }
+  }
+  size(); draw();
+  window.addEventListener("resize", function () { size(); draw(); });
+  if (still) return;
+  var start = null, DUR = 2400, DELAY = 250;
+  function tick(now) {
+    if (start === null) start = now + DELAY;
+    var t = Math.max(0, Math.min(1, (now - start) / DUR));
+    progress = 1 - Math.pow(1 - t, 2.2);
+    draw();
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var t = document.getElementById("type");
@@ -235,7 +319,12 @@ a:hover{color:#3f7a48}
     t.textContent = "";
     var caret = document.createElement("span"); caret.textContent = "_"; caret.style.color = "#3f7a48"; caret.setAttribute("aria-hidden", "true");
     caret.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, iterations: Infinity, direction: "alternate", easing: "steps(1)" });
-    var txt = document.createTextNode(""); t.append(txt, caret);
+    // reserve the full headline's space with an invisible copy, and type over it,
+    // so the content below doesn't shift while the text types in
+    var ghost = document.createElement("span"); ghost.textContent = full; ghost.style.visibility = "hidden"; ghost.setAttribute("aria-hidden", "true");
+    var live = document.createElement("span"); live.setAttribute("aria-hidden", "true"); live.style.cssText = "position:absolute;left:0;top:0;width:100%;";
+    var txt = document.createTextNode(""); live.append(txt, caret);
+    t.style.position = "relative"; t.append(ghost, live);
     var typer = setInterval(function () { txt.data = full.slice(0, ++i); if (i >= full.length) clearInterval(typer); }, 70);
   }
 
